@@ -1,79 +1,764 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d5b49">
-<title>আল-কুরআন | বাংলা অর্থসহ</title>
-<style>
-:root{--bg:#f5f7f4;--card:#fff;--ink:#1c2b25;--muted:#718078;--line:#e4ebe6;--green:#0d5b49;--green2:#e8f3ed;--gold:#c49a50;--shadow:0 8px 28px #183c2b0d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali","SolaimanLipi",sans-serif;transition:.2s}
-body.dark{--bg:#111b17;--card:#1a2821;--ink:#edf5ef;--muted:#a0b0a6;--line:#304238;--green:#8bd0ad;--green2:#263b30;--shadow:0 8px 28px #0003}
-header{background:linear-gradient(120deg,#083f34,#11785b);color:white;padding:22px 18px 32px}
-.top{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px}.brandmark{width:38px;height:38px;border:1px solid #ffffff70;border-radius:12px;display:grid;place-items:center;font-size:22px}
-.actions{display:flex;gap:8px}.iconbtn{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:10px;padding:9px 12px;cursor:pointer}
-.hero{max-width:1000px;margin:26px auto 0}.eyebrow{font-size:12px;letter-spacing:2px;color:#c7e4d5}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0}.hero p{color:#d3e9dd;margin:0;font-size:14px}
-main{max-width:1000px;margin:-15px auto 50px;padding:0 16px;position:relative}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}
-.controls{display:grid;grid-template-columns:1.2fr 1.5fr auto;gap:10px;align-items:center}
-select,input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}
-select:focus,input:focus{border-color:var(--green)}.fonttools{display:flex;gap:6px}.smallbtn{background:var(--green2);border:0;color:var(--green);border-radius:9px;padding:10px 12px;cursor:pointer;font-weight:700}
-.surahhead{text-align:center;padding:28px 10px 20px}.surahhead h2{font-size:25px;margin:0 0 5px}.surahhead p{margin:0;color:var(--muted);font-size:13px}.bismillah{font-family:"Times New Roman",serif;font-size:30px;direction:rtl;color:var(--green);margin-top:18px}
-.verse{padding:22px 4px;border-top:1px solid var(--line)}.vtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.vnum{width:34px;height:34px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:750}
-.vactions{display:flex;gap:6px}.vactions button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:6px 9px;cursor:pointer}
-.arabic{font-family:"Times New Roman","Noto Naskh Arabic",serif;direction:rtl;text-align:right;font-size:34px;line-height:2.05;margin:0 0 14px;color:var(--ink)}
-.translation{font-size:17px;line-height:1.9;margin:0}.label{font-size:11px;color:var(--muted);margin-bottom:5px;letter-spacing:.5px}
-.note{margin-top:18px;padding:13px 15px;background:var(--green2);border-radius:11px;color:var(--muted);font-size:12px;line-height:1.7}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 15px 28px}
-.empty{text-align:center;padding:35px;color:var(--muted)}
-@media(max-width:650px){.controls{grid-template-columns:1fr 1fr}.fonttools{grid-column:1/-1;justify-content:flex-end}.panel{padding:13px}.arabic{font-size:30px}.translation{font-size:16px}.hero{margin-top:20px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f32">
+  <meta name="description" content="বাংলা ভাষায় কুরআন পাঠের একটি সহজ, মনোযোগী ও ব্যক্তিগত পাঠ-ইন্টারফেস।">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%98%BE%3C/text%3E%3C/svg%3E">
+  <title>DeenLearn — কুরআন পাঠ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f7f2;
+      --surface: #fff;
+      --surface-soft: #edf3ec;
+      --ink: #1b2c25;
+      --muted: #6b7b72;
+      --line: #e1e9e1;
+      --green: #17634b;
+      --green-deep: #123f32;
+      --green-soft: #e4f0e7;
+      --gold: #bd9250;
+      --shadow: 0 18px 55px rgb(22 57 42 / 9%);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Noto Sans Bengali", "SolaimanLipi", sans-serif;
+      line-height: 1.6;
+      transition: background-color .2s, color .2s;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --page: #101914;
+      --surface: #19251e;
+      --surface-soft: #22352a;
+      --ink: #edf4ee;
+      --muted: #a4b2a8;
+      --line: #314238;
+      --green: #91d0ad;
+      --green-deep: #0e3027;
+      --green-soft: #263d30;
+      --gold: #e0bd79;
+      --shadow: 0 18px 55px rgb(0 0 0 / 22%);
+    }
+
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      position: relative;
+      overflow: hidden;
+      color: #f7fbf6;
+      background:
+        radial-gradient(ellipse at 86% 22%, rgb(148 190 135 / 20%), transparent 29%),
+        linear-gradient(125deg, #123f32 0%, #145b45 57%, #23704f 100%);
+    }
+
+    .site-header::after {
+      position: absolute;
+      right: -120px;
+      bottom: -260px;
+      width: 580px;
+      height: 580px;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 44px rgb(255 255 255 / 3%), 0 0 0 90px rgb(255 255 255 / 2%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .nav {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid rgb(255 255 255 / 12%);
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 42%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 10%);
+      color: #f4d18c;
+      font-size: 24px;
+    }
+    .brand-name { font-size: 18px; font-weight: 750; letter-spacing: .2px; }
+    .brand-name small { display: block; color: #c2d8ca; font-size: 11px; font-weight: 450; }
+
+    .nav-right, .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: #e3eee6; font-size: 13px; text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 12px;
+      background: rgb(255 255 255 / 10%);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 400px;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 60px;
+      padding-block: 58px 84px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #d3e6d8;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+    }
+    .eyebrow::before { width: 22px; height: 1px; background: #d9b66f; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 620px;
+      margin: 17px 0 13px;
+      font-size: clamp(38px, 5.3vw, 63px);
+      font-weight: 760;
+      letter-spacing: -1.8px;
+      line-height: 1.22;
+    }
+    .hero-copy { max-width: 530px; margin-bottom: 24px; color: #d7e6dc; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 17px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s, background-color .18s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #f5d896; color: #283a2d; }
+    .button-secondary { border-color: rgb(255 255 255 / 35%); background: rgb(255 255 255 / 7%); color: #fff; }
+
+    .hero-card {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 340px);
+      padding: 25px;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgb(255 255 255 / 15%), rgb(255 255 255 / 6%));
+      box-shadow: 0 25px 70px rgb(0 0 0 / 12%);
+      backdrop-filter: blur(7px);
+    }
+    .hero-card-kicker { color: #d5e6da; font-size: 12px; }
+    .hero-card-arabic {
+      margin: 25px 0 12px;
+      color: #f4d18c;
+      direction: rtl;
+      font-family: "Times New Roman", "Noto Naskh Arabic", serif;
+      font-size: 36px;
+      line-height: 1.7;
+      text-align: center;
+    }
+    .hero-card-title { margin-bottom: 4px; font-size: 19px; text-align: center; }
+    .hero-card-note { margin: 0; color: #d5e6da; font-size: 12px; text-align: center; }
+    .hero-divider { width: 45px; height: 2px; margin: 16px auto; background: #d6b66f; }
+
+    main { padding-block: 0 76px; }
+    .quick-facts {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: -36px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .fact { display: flex; align-items: center; gap: 14px; padding: 20px 25px; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 19px;
+    }
+    .fact strong { display: block; font-size: 17px; }
+    .fact span:last-child { color: var(--muted); font-size: 11px; }
+
+    .section-heading { margin: 68px 0 22px; text-align: center; }
+    .section-heading .eyebrow { color: var(--green); }
+    .section-heading .eyebrow::before { background: var(--gold); }
+    .section-heading h2 { margin: 9px 0 5px; font-size: clamp(25px, 3.5vw, 34px); letter-spacing: -.5px; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+    .reader {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .reader-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .reader-title { display: flex; align-items: center; gap: 12px; }
+    .reader-title-mark {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 21px;
+    }
+    .reader-title h2 { margin: 0; font-size: 18px; }
+    .reader-title p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+    .sample-tag { padding: 6px 10px; border-radius: 20px; background: #fff5df; color: #785820; font-size: 11px; font-weight: 700; }
+    body.dark .sample-tag { background: #453922; color: #f0d48e; }
+
+    .reader-controls {
+      display: grid;
+      grid-template-columns: minmax(160px, .75fr) minmax(200px, 1.25fr) auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .field {
+      width: 100%;
+      min-height: 43px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--page);
+      color: var(--ink);
+      outline: none;
+    }
+    .field:focus { border-color: var(--green); }
+    .control-btn {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .control-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .font-controls { display: flex; gap: 5px; }
+    .font-controls .control-btn { min-width: 42px; font-weight: 750; }
+
+    .surah-head { padding: 28px 20px 23px; text-align: center; }
+    .surah-head h3 { margin: 0 0 5px; font-size: 25px; }
+    .surah-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .bismillah {
+      margin: 14px 0 0;
+      color: var(--green);
+      direction: rtl;
+      font-family: "Times New Roman", "Noto Naskh Arabic", serif;
+      font-size: 27px;
+    }
+    .verses { padding-inline: 24px; }
+    .verse { padding: 22px 4px; border-top: 1px solid var(--line); }
+    .verse-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .verse-number {
+      display: grid;
+      width: 33px;
+      height: 33px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .verse-actions { display: flex; gap: 7px; }
+    .verse-actions button {
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .verse-actions button:hover, .verse-actions button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+    .arabic {
+      margin: 0 0 12px;
+      color: var(--ink);
+      direction: rtl;
+      font-family: "Times New Roman", "Noto Naskh Arabic", serif;
+      font-size: 34px;
+      line-height: 2;
+      text-align: right;
+    }
+    .ayah-marker { color: var(--gold); font-size: .56em; white-space: nowrap; }
+    .translation-label { margin-bottom: 4px; color: var(--muted); font-size: 10px; letter-spacing: .5px; }
+    .translation { margin: 0; line-height: 1.95; }
+    .reader-status { min-height: 23px; padding: 0 24px 12px; color: var(--muted); font-size: 12px; }
+    .empty-state { padding: 32px 15px; color: var(--muted); text-align: center; }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 19px 24px 24px;
+      padding: 14px 16px;
+      border: 1px solid #eadbbd;
+      border-radius: 13px;
+      background: #fff9ec;
+      color: #6f5a32;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    body.dark .notice { border-color: #5b4b2d; background: #30291c; color: #e2d2aa; }
+    .notice-icon { flex: 0 0 auto; font-size: 17px; }
+
+    .learning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px; }
+    .learning-card { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+    .learning-card-icon { display: inline-grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--green-soft); color: var(--green); font-size: 18px; }
+    .learning-card h3 { margin: 15px 0 5px; font-size: 15px; }
+    .learning-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .about-note { margin: 26px auto 0; color: var(--muted); font-size: 12px; text-align: center; }
+
+    footer { border-top: 1px solid var(--line); background: var(--surface); }
+    .footer-inner { display: flex; min-height: 86px; align-items: center; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 11px; }
+    .footer-brand { color: var(--green); font-weight: 750; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 600px); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .hero { min-height: unset; grid-template-columns: 1fr; gap: 30px; padding-block: 43px 72px; }
+      .hero h1 { font-size: clamp(37px, 10vw, 54px); }
+      .hero-card { justify-self: start; width: 100%; max-width: 430px; padding: 18px; }
+      .hero-card-arabic { margin: 14px 0 7px; font-size: 30px; }
+      .quick-facts { grid-template-columns: 1fr; margin-top: -27px; }
+      .fact { padding: 13px 17px; }
+      .fact + .fact { border-top: 1px solid var(--line); border-left: 0; }
+      .section-heading { margin-top: 53px; }
+      .reader-top { padding: 16px; }
+      .reader-controls { grid-template-columns: 1fr 1fr; padding: 13px 15px; }
+      .reader-controls > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+      .reader-controls > :nth-child(3) { grid-row: 1; }
+      .reader-controls > :nth-child(4) { grid-row: 1; justify-self: end; }
+      .verses { padding-inline: 15px; }
+      .notice { margin: 16px 15px 18px; }
+      .learning-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 22px); }
+      .brand-name { font-size: 16px; }
+      .hero h1 { letter-spacing: -1px; }
+      .hero-copy { font-size: 14px; }
+      .reader-title h2 { font-size: 16px; }
+      .sample-tag { font-size: 9px; }
+      .reader-controls { gap: 7px; }
+      .control-btn { padding-inline: 8px; font-size: 11px; }
+      .arabic { font-size: 29px; }
+      .translation { font-size: 16px !important; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><div class="brandmark">۞</div><span>আল-কুরআন</span></div><div class="actions"><button class="iconbtn" id="themeBtn" aria-label="থিম পরিবর্তন">☾</button></div></div>
-<div class="hero"><div class="eyebrow">পড়ুন • বুঝুন • অনুধাবন করুন</div><h1>পবিত্র কুরআন</h1><p>আরবি আয়াতের সঙ্গে সহজ বাংলা অর্থ</p></div></header>
-<main>
-<section class="panel">
-<div class="controls">
-<select id="surahSelect" aria-label="সূরা নির্বাচন"></select>
-<input id="search" type="search" placeholder="আয়াত বা বাংলা অর্থ খুঁজুন…" aria-label="খুঁজুন">
-<div class="fonttools"><button class="smallbtn" id="minus">A−</button><button class="smallbtn" id="plus">A+</button></div>
-</div>
-<div class="surahhead"><h2 id="surahName"></h2><p id="surahMeta"></p><div class="bismillah" id="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div></div>
-<div id="verses"></div>
-<div class="note">দ্রষ্টব্য: এটি একটি প্রাথমিক নমুনা ওয়েবসাইট। এখানে কয়েকটি সূরার নির্বাচিত আয়াত ও বাংলা অর্থ দেখানো হয়েছে। পূর্ণাঙ্গ কুরআন প্রকাশের আগে নির্ভরযোগ্য মুসহাফ ও স্বীকৃত অনুবাদের সঙ্গে প্রতিটি আরবি পাঠ, আয়াত নম্বর ও অর্থ যাচাই করে যুক্ত করুন।</div>
-</section></main>
-<footer>আল্লাহর কালাম বুঝে পড়ার একটি সহজ পাঠ-ইন্টারফেস</footer>
-<script>
-const data=[
-{id:1,name:"আল-ফাতিহা",arabicName:"الفَاتِحَة",place:"মাক্কী",count:7,verses:[
-["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","পরম করুণাময়, অতি দয়ালু আল্লাহর নামে।"],
-["اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ","সমস্ত প্রশংসা আল্লাহর, যিনি সকল সৃষ্টির পালনকর্তা।"],
-["الرَّحْمٰنِ الرَّحِيْمِ","যিনি পরম করুণাময়, অতি দয়ালু।"],
-["مٰلِكِ يَوْمِ الدِّيْنِ","বিচার দিনের মালিক।"],
-["اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ","আমরা একমাত্র তোমারই ইবাদত করি এবং একমাত্র তোমারই সাহায্য চাই।"],
-["اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ","আমাদের সরল পথ দেখাও।"],
-["صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ","তাদের পথ, যাদের তুমি অনুগ্রহ করেছ; তাদের পথ নয়, যারা ক্রোধের শিকার হয়েছে এবং যারা পথভ্রষ্ট।"]]},
-{id:112,name:"আল-ইখলাস",arabicName:"الإخلاص",place:"মাক্কী",count:4,verses:[
-["قُلْ هُوَ اللّٰهُ اَحَدٌ","বলুন, তিনিই আল্লাহ, এক-অদ্বিতীয়।"],
-["اَللّٰهُ الصَّمَدُ","আল্লাহ অমুখাপেক্ষী; সকলেই তাঁর মুখাপেক্ষী।"],
-["لَمْ يَلِدْ وَلَمْ يُوْلَدْ","তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি।"],
-["وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ","আর তাঁর সমতুল্য কেউ নেই।"]]},
-{id:108,name:"আল-কাউসার",arabicName:"الكوثر",place:"মাক্কী",count:3,verses:[
-["اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ","নিশ্চয়ই আমি আপনাকে কাউসার দান করেছি।"],
-["فَصَلِّ لِرَبِّكَ وَانْحَرْ","অতএব আপনার রবের উদ্দেশ্যে সালাত আদায় করুন এবং কুরবানি করুন।"],
-["اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ","নিশ্চয়ই আপনার প্রতি বিদ্বেষ পোষণকারীই নির্বংশ।"]]}
-];
-const $=id=>document.getElementById(id);let fontSize=17;
-function render(){const s=data.find(x=>x.id===Number($("surahSelect").value))||data[0];$("surahName").textContent=s.name+" · "+s.arabicName;$("surahMeta").textContent=`সূরা ${s.id}  •  ${s.place}  •  ${s.count} আয়াত`;$("bismillah").style.display=s.id===1?"none":"block";
-const q=$("search").value.trim().toLowerCase();const items=s.verses.map((v,i)=>({v,i})).filter(o=>!q||o.v[1].toLowerCase().includes(q)||o.v[0].includes(q)||String(o.i+1).includes(q));
-$("verses").innerHTML=items.length?items.map(({v,i})=>`<article class="verse"><div class="vtop"><span class="vnum">${i+1}</span><div class="vactions"><button onclick="copyVerse(${s.id},${i})" title="কপি">কপি</button><button onclick="bookmark(${s.id},${i},this)" title="বুকমার্ক">☆</button></div></div><p class="arabic">${v[0]} <span style="font-size:19px;color:var(--gold)">۝${i+1}</span></p><div class="label">বাংলা অর্থ</div><p class="translation" style="font-size:${fontSize}px">${v[1]}</p></article>`).join(""):'<div class="empty">কোনো আয়াত পাওয়া যায়নি।</div>'}
-function copyVerse(s,i){const v=data.find(x=>x.id===s).verses[i];navigator.clipboard?.writeText(v[0]+"\n"+v[1]).then(()=>alert("আয়াত ও অর্থ কপি হয়েছে।")).catch(()=>alert(v[0]+"\n"+v[1]));}
-function bookmark(s,i,el){el.textContent=el.textContent==="☆"?"★":"☆";el.style.color=el.textContent==="★"?"var(--gold)":""}
-data.forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=`${s.id}. ${s.name}`;$("surahSelect").appendChild(o)});
-$("surahSelect").addEventListener("change",render);$("search").addEventListener("input",render);
-$("plus").onclick=()=>{fontSize=Math.min(27,fontSize+1);render()};$("minus").onclick=()=>{fontSize=Math.max(13,fontSize-1);render()};
-$("themeBtn").onclick=()=>{document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾"};
-render();
-</script></body></html>
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="প্রধান নেভিগেশন">
+        <a class="brand" href="#" aria-label="DeenLearn হোম">
+          <span class="brand-mark" aria-hidden="true">۞</span>
+          <span class="brand-name">DeenLearn<small>জ্ঞান, অনুশীলন, প্রতিদিন</small></span>
+        </a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#reader">কুরআন পাঠ</a>
+            <a href="#guide">পাঠের সহায়িকা</a>
+            <a href="#about">আমাদের সম্পর্কে</a>
+          </div>
+          <button class="theme-btn" id="themeBtn" type="button" aria-label="ডার্ক থিম চালু করুন" aria-pressed="false">☾</button>
+        </div>
+      </nav>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">সহজে পড়ুন · মনোযোগ দিয়ে শিখুন</div>
+          <h1 id="hero-title">কুরআন পাঠ হোক<br>প্রতিদিনের অভ্যাস</h1>
+          <p class="hero-copy">আরবি আয়াত, বাংলা অর্থ এবং নিজের পাঠ-নোট—একটি শান্ত, পরিচ্ছন্ন জায়গায়। নিজের গতি ও সুবিধামতো পড়া শুরু করুন।</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#reader">পাঠ শুরু করুন <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#guide">কীভাবে ব্যবহার করবেন</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="কুরআন পাঠ পরিচিতি">
+          <div class="hero-card-kicker">আপনার পাঠের জায়গা</div>
+          <div class="hero-card-arabic" lang="ar">الْقُرْآنُ الْكَرِيمُ</div>
+          <div class="hero-divider"></div>
+          <h2 class="hero-card-title">পড়ুন · বুঝুন · ফিরে আসুন</h2>
+          <p class="hero-card-note">সহজ পাঠ-ইন্টারফেস, আপনার জন্য</p>
+        </aside>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="quick-facts" aria-label="পাঠের সারাংশ">
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true">۞</span>
+        <div><strong id="surahCount">০</strong><span>নমুনা সূরা</span></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true">آ</span>
+        <div><strong id="verseCount">০</strong><span>নির্বাচিত আয়াত</span></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true">☆</span>
+        <div><strong id="bookmarkCount">০</strong><span>আপনার বুকমার্ক</span></div>
+      </div>
+    </section>
+
+    <section id="reader" aria-labelledby="reader-section-title">
+      <div class="section-heading">
+        <div class="eyebrow">আপনার পাঠ, আপনার ছন্দে</div>
+        <h2 id="reader-section-title">কুরআন পাঠ</h2>
+        <p>সূরা বেছে নিন, খুঁজুন, প্রয়োজনীয় আয়াত বুকমার্ক করুন।</p>
+      </div>
+
+      <div class="reader">
+        <div class="reader-top">
+          <div class="reader-title">
+            <span class="reader-title-mark" aria-hidden="true">۞</span>
+            <div><h2>আল-কুরআন</h2><p>আরবি পাঠ ও বাংলা অর্থ</p></div>
+          </div>
+          <span class="sample-tag">প্রাথমিক নমুনা</span>
+        </div>
+        <div class="reader-controls">
+          <label>
+            <span class="sr-only">সূরা নির্বাচন</span>
+            <select class="field" id="surahSelect" aria-label="সূরা নির্বাচন"></select>
+          </label>
+          <label>
+            <span class="sr-only">আয়াত বা বাংলা অর্থ খুঁজুন</span>
+            <input class="field" id="search" type="search" placeholder="আয়াত বা বাংলা অর্থ খুঁজুন…" autocomplete="off">
+          </label>
+          <button class="control-btn" id="bookmarkFilter" type="button" aria-pressed="false">☆ বুকমার্ক</button>
+          <div class="font-controls" aria-label="বাংলা লেখার আকার">
+            <button class="control-btn" id="minus" type="button" aria-label="লেখা ছোট করুন">A−</button>
+            <button class="control-btn" id="plus" type="button" aria-label="লেখা বড় করুন">A+</button>
+          </div>
+        </div>
+        <div class="surah-head">
+          <h3 id="surahName"></h3>
+          <p id="surahMeta"></p>
+          <div class="bismillah" id="bismillah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+        </div>
+        <div class="verses" id="verses" aria-live="polite"></div>
+        <p class="reader-status" id="status" role="status" aria-live="polite"></p>
+        <aside class="notice" role="note">
+          <span class="notice-icon" aria-hidden="true">ⓘ</span>
+          <span><strong>গুরুত্বপূর্ণ:</strong> এটি একটি প্রাথমিক নমুনা; এখানে পূর্ণ কুরআন বা সম্পূর্ণ অনুবাদ নেই। আরবি পাঠ, আয়াত নম্বর ও বাংলা অর্থ প্রকাশ বা ব্যবহারের আগে নির্ভরযোগ্য মুসহাফ এবং স্বীকৃত অনুবাদের সঙ্গে যাচাই করুন।</span>
+        </aside>
+      </div>
+    </section>
+
+    <section id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div class="eyebrow">ছোট ছোট ধাপে</div>
+        <h2 id="guide-title">পাঠের সহায়িকা</h2>
+        <p>মনোযোগ ধরে রাখতে সহজ কিছু উপায়।</p>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-card">
+          <span class="learning-card-icon" aria-hidden="true">١</span>
+          <h3>নিজের সূরা বেছে নিন</h3>
+          <p>তালিকা থেকে সূরা নির্বাচন করুন, অথবা আয়াত ও বাংলা অর্থে কোনো শব্দ লিখে খুঁজুন।</p>
+        </article>
+        <article class="learning-card">
+          <span class="learning-card-icon" aria-hidden="true">٢</span>
+          <h3>পড়ার ধরন ঠিক করুন</h3>
+          <p>আরবি পাঠের পাশে বাংলা অর্থ পড়ুন। বাংলা লেখার আকার নিজের সুবিধামতো বদলে নিন।</p>
+        </article>
+        <article class="learning-card">
+          <span class="learning-card-icon" aria-hidden="true">٣</span>
+          <h3>আবার পড়ার জন্য রাখুন</h3>
+          <p>তারকা চিহ্নে চাপ দিয়ে আয়াত বুকমার্ক করুন। বুকমার্ক এই ব্রাউজারেই সংরক্ষিত থাকবে।</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="about-note" id="about">DeenLearn হলো সহজ ও মনোযোগী ইসলামি শিক্ষার জন্য একটি প্রাথমিক পাঠ-অভিজ্ঞতা।</p>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-brand">DeenLearn</span>
+      <span>নমুনা কনটেন্ট—বিশ্বস্ত উৎস থেকে যাচাই করে শিখুন।</span>
+      <span>© <span id="year"></span> DeenLearn</span>
+    </div>
+  </footer>
+
+  <script>
+    const data = [
+      {
+        id: 1, name: "আল-ফাতিহা", arabicName: "الفَاتِحَة", place: "মাক্কী", count: 7,
+        verses: [
+          ["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ", "পরম করুণাময়, অতি দয়ালু আল্লাহর নামে।"],
+          ["اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ", "সমস্ত প্রশংসা আল্লাহর, যিনি সকল সৃষ্টির পালনকর্তা।"],
+          ["الرَّحْمٰنِ الرَّحِيْمِ", "যিনি পরম করুণাময়, অতি দয়ালু।"],
+          ["مٰلِكِ يَوْمِ الدِّيْنِ", "বিচার দিনের মালিক।"],
+          ["اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ", "আমরা একমাত্র তোমারই ইবাদত করি এবং একমাত্র তোমারই সাহায্য চাই।"],
+          ["اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ", "আমাদের সরল পথ দেখাও।"],
+          ["صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ", "তাদের পথ, যাদের তুমি অনুগ্রহ করেছ; তাদের পথ নয়, যারা ক্রোধের শিকার হয়েছে এবং যারা পথভ্রষ্ট।"]
+        ]
+      },
+      {
+        id: 112, name: "আল-ইখলাস", arabicName: "الإخلاص", place: "মাক্কী", count: 4,
+        verses: [
+          ["قُلْ هُوَ اللّٰهُ اَحَدٌ", "বলুন, তিনিই আল্লাহ, এক-অদ্বিতীয়।"],
+          ["اَللّٰهُ الصَّمَدُ", "আল্লাহ অমুখাপেক্ষী; সকলেই তাঁর মুখাপেক্ষী।"],
+          ["لَمْ يَلِدْ وَلَمْ يُوْلَدْ", "তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি।"],
+          ["وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ", "আর তাঁর সমতুল্য কেউ নেই।"]
+        ]
+      },
+      {
+        id: 108, name: "আল-কাউসার", arabicName: "الكوثر", place: "মাক্কী", count: 3,
+        verses: [
+          ["اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَ", "নিশ্চয়ই আমি আপনাকে কাউসার দান করেছি।"],
+          ["فَصَلِّ لِرَبِّكَ وَانْحَرْ", "অতএব আপনার রবের উদ্দেশ্যে সালাত আদায় করুন এবং কুরবানি করুন।"],
+          ["اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ", "নিশ্চয়ই আপনার প্রতি বিদ্বেষ পোষণকারীই নির্বংশ।"]
+        ]
+      }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const bookmarkKey = "deenlearn.bookmarks";
+    const themeKey = "deenlearn.theme";
+    const fontKey = "deenlearn.translationFontSize";
+    let bookmarks = new Set(JSON.parse(localStorage.getItem(bookmarkKey) || "[]"));
+    let fontSize = Number(localStorage.getItem(fontKey)) || 17;
+    let showBookmarksOnly = false;
+
+    function toBanglaNumber(value) {
+      return new Intl.NumberFormat("bn-BD").format(value);
+    }
+
+    function announce(message) {
+      $("status").textContent = message;
+    }
+
+    function updateBookmarkCount() {
+      $("bookmarkCount").textContent = toBanglaNumber(bookmarks.size);
+    }
+
+    function createVerse({ surah, verse, index }) {
+      const article = document.createElement("article");
+      article.className = "verse";
+
+      const top = document.createElement("div");
+      top.className = "verse-top";
+      const number = document.createElement("span");
+      number.className = "verse-number";
+      number.textContent = toBanglaNumber(index + 1);
+      top.append(number);
+
+      const actions = document.createElement("div");
+      actions.className = "verse-actions";
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.textContent = "কপি";
+      copyButton.setAttribute("aria-label", `সূরা ${surah.id}, আয়াত ${toBanglaNumber(index + 1)} কপি করুন`);
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(`${verse[0]}\n${verse[1]}`);
+          announce("আয়াত ও বাংলা অর্থ কপি হয়েছে।");
+        } catch {
+          announce("কপি করা যায়নি। ব্রাউজারের ক্লিপবোর্ড অনুমতি পরীক্ষা করুন।");
+        }
+      });
+
+      const key = `${surah.id}:${index}`;
+      const bookmarkButton = document.createElement("button");
+      const isBookmarked = bookmarks.has(key);
+      bookmarkButton.type = "button";
+      bookmarkButton.textContent = isBookmarked ? "★ সংরক্ষিত" : "☆ বুকমার্ক";
+      bookmarkButton.setAttribute("aria-pressed", String(isBookmarked));
+      bookmarkButton.setAttribute("aria-label", `সূরা ${surah.id}, আয়াত ${toBanglaNumber(index + 1)} ${isBookmarked ? "বুকমার্ক থেকে সরান" : "বুকমার্ক করুন"}`);
+      bookmarkButton.addEventListener("click", () => {
+        if (bookmarks.has(key)) {
+          bookmarks.delete(key);
+          announce("বুকমার্ক সরানো হয়েছে।");
+        } else {
+          bookmarks.add(key);
+          announce("আয়াত বুকমার্ক করা হয়েছে।");
+        }
+        localStorage.setItem(bookmarkKey, JSON.stringify([...bookmarks]));
+        updateBookmarkCount();
+        render();
+      });
+      actions.append(copyButton, bookmarkButton);
+      top.append(actions);
+
+      const arabic = document.createElement("p");
+      arabic.className = "arabic";
+      arabic.lang = "ar";
+      arabic.dir = "rtl";
+      arabic.append(document.createTextNode(verse[0] + " "));
+      const marker = document.createElement("span");
+      marker.className = "ayah-marker";
+      marker.textContent = `۝${toBanglaNumber(index + 1)}`;
+      arabic.append(marker);
+
+      const label = document.createElement("div");
+      label.className = "translation-label";
+      label.textContent = "বাংলা অর্থ";
+      const translation = document.createElement("p");
+      translation.className = "translation";
+      translation.style.fontSize = `${fontSize}px`;
+      translation.textContent = verse[1];
+
+      article.append(top, arabic, label, translation);
+      return article;
+    }
+
+    function render() {
+      const surah = data.find(item => item.id === Number($("surahSelect").value)) || data[0];
+      $("surahName").textContent = `${surah.name} · ${surah.arabicName}`;
+      $("surahMeta").textContent = `সূরা ${toBanglaNumber(surah.id)} · ${surah.place} · ${toBanglaNumber(surah.count)} আয়াত`;
+      $("bismillah").hidden = surah.id === 1;
+
+      const query = $("search").value.trim().toLocaleLowerCase("bn");
+      const verses = surah.verses
+        .map((verse, index) => ({ surah, verse, index }))
+        .filter(({ verse, index, surah: selected }) => {
+          const matchesQuery = !query
+            || verse[0].toLocaleLowerCase("ar").includes(query)
+            || verse[1].toLocaleLowerCase("bn").includes(query)
+            || String(index + 1).includes(query)
+            || toBanglaNumber(index + 1).includes(query)
+            || String(selected.id).includes(query)
+            || toBanglaNumber(selected.id).includes(query);
+          return matchesQuery && (!showBookmarksOnly || bookmarks.has(`${selected.id}:${index}`));
+        });
+
+      const container = $("verses");
+      container.replaceChildren();
+      if (verses.length) {
+        container.append(...verses.map(createVerse));
+      } else {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = showBookmarksOnly && !query
+          ? "এই সূরায় এখনো কোনো বুকমার্ক নেই।"
+          : "কোনো আয়াত পাওয়া যায়নি।";
+        container.append(empty);
+      }
+      if (query || showBookmarksOnly) {
+        announce(`${toBanglaNumber(verses.length)}টি আয়াত দেখানো হচ্ছে।`);
+      }
+    }
+
+    data.forEach(surah => {
+      const option = document.createElement("option");
+      option.value = surah.id;
+      option.textContent = `${toBanglaNumber(surah.id)}. ${surah.name}`;
+      $("surahSelect").append(option);
+    });
+
+    $("surahCount").textContent = toBanglaNumber(data.length);
+    $("verseCount").textContent = toBanglaNumber(data.reduce((total, surah) => total + surah.verses.length, 0));
+    $("year").textContent = new Date().getFullYear();
+    $("surahSelect").addEventListener("change", render);
+    $("search").addEventListener("input", render);
+    $("bookmarkFilter").addEventListener("click", event => {
+      showBookmarksOnly = !showBookmarksOnly;
+      event.currentTarget.setAttribute("aria-pressed", String(showBookmarksOnly));
+      event.currentTarget.textContent = showBookmarksOnly ? "★ বুকমার্ক দেখুন" : "☆ বুকমার্ক";
+      render();
+    });
+
+    $("plus").addEventListener("click", () => {
+      fontSize = Math.min(27, fontSize + 1);
+      localStorage.setItem(fontKey, String(fontSize));
+      render();
+    });
+    $("minus").addEventListener("click", () => {
+      fontSize = Math.max(13, fontSize - 1);
+      localStorage.setItem(fontKey, String(fontSize));
+      render();
+    });
+
+    function setTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      $("themeBtn").textContent = isDark ? "☀" : "☾";
+      $("themeBtn").setAttribute("aria-pressed", String(isDark));
+      $("themeBtn").setAttribute("aria-label", isDark ? "লাইট থিম চালু করুন" : "ডার্ক থিম চালু করুন");
+    }
+
+    setTheme(localStorage.getItem(themeKey) === "dark");
+    $("themeBtn").addEventListener("click", () => {
+      const isDark = !document.body.classList.contains("dark");
+      setTheme(isDark);
+      localStorage.setItem(themeKey, isDark ? "dark" : "light");
+    });
+    updateBookmarkCount();
+    render();
+  </script>
+</body>
+</html>
